@@ -1,0 +1,34 @@
+{
+  "trending": {
+    "half_life_days": 365
+  },
+  "itemknn": {
+    "k": 200,
+    "shrink": 10
+  },
+  "ease": {
+    "lam": 250
+  },
+  "als": {
+    "factors": 300,
+    "reg": 30.0,
+    "alpha": 10
+  },
+  "content": {
+    "genre_boost": 1.0
+  },
+  "graph": {
+    "restart": 0.7,
+    "beta": 0.5,
+    "genre_weight": 1.0
+  },
+  "sequential": {
+    "window": 8,
+    "history": 10,
+    "decay": 0.8
+  },
+  "neumf": {
+    "dim": 32,
+    "epochs": 10
+  }
+}

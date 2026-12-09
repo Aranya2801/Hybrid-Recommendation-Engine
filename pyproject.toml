@@ -1,26 +1,29 @@
 [project]
-name = "hybrid-recommendation-engine"
-version = "0.1.0"
-description = "A hybrid recommendation engine combining collaborative filtering, content-based filtering, deep learning, knowledge graphs, session-based, RL feedback, and trending signals."
+name = "hybridrec"
+version = "0.2.0"
+description = "Hybrid recommender: eight scoring components blended per user, evaluated on MovieLens."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
+authors = [{ name = "Aranya Ghosh" }]
+dependencies = ["numpy>=1.26", "scipy>=1.11", "pandas>=2.1", "scikit-learn>=1.4"]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.29", "httpx>=0.27"]
+neural = ["torch>=2.2"]
+dev = ["pytest>=8.0", "ruff>=0.4", "matplotlib>=3.8"]
+
+[tool.setuptools.packages.find]
+include = ["hybridrec*"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "backend/tests"]
-python_files = ["test_*.py"]
-addopts = "-v --tb=short"
-asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-q"
 
 [tool.ruff]
 line-length = 110
 target-version = "py310"
-exclude = ["data", "models_store", "frontend/.next", "frontend/node_modules"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "W", "UP", "B"]
-ignore = ["E501"]
-
-[tool.coverage.run]
-source = ["recsys", "backend"]
-omit = ["*/tests/*", "*/__init__.py"]
+select = ["E", "F", "I", "W", "B"]
+ignore = ["E501", "B905"]
